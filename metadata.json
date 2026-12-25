@@ -1,0 +1,6 @@
+{
+  "name": "REEL VIDEO STUDIO – BÍCH NGỌC",
+  "description": "Hệ thống biên tập Text Overlay và xuất video Reel hàng loạt chuẩn nhận diện hoa mai 5 cánh vàng champagne #D9AE58.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
