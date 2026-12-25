@@ -645,34 +645,63 @@ export const BatchStudioView: React.FC<BatchStudioViewProps> = ({
                 Soạn & nhập hàng loạt nội dung kịch bản
               </h2>
               <p className="text-xs text-[#B0A393] mt-0.5 leading-relaxed">
-                Ngăn cách mỗi video bằng dòng <code className="font-mono text-[#F5BE30]">---</code>. Dòng 1: Tiêu đề chính · Dòng 2: Tiêu đề phụ · Các dòng giữa: Danh sách hoa mai (dùng <code className="font-mono text-[#FFD24C]">**từ khóa**</code> để tô vàng) · Dòng cuối: Câu kết.
+                Ngăn cách mỗi video bằng dòng <code className="font-mono text-[#F5BE30]">---</code>. Dán thẳng chữ thường — hệ thống tự nhận diện và tô vàng từ khóa mà không cần gõ dấu <code className="font-mono text-[#FFD24C]">*</code>.
               </p>
             </div>
 
-            {/* Mode Switch: Raw Bulk Text vs Per-Script Card Editor */}
-            <div className="flex items-center gap-1 p-1 bg-[#12100E] rounded-lg border border-[#302922] self-start md:self-auto shrink-0">
-              <button
-                type="button"
-                onClick={switchToRawMode}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                  editorMode === 'raw'
-                    ? 'bg-[#2E2721] text-[#FFD84D]'
-                    : 'text-[#B0A393] hover:text-[#FFF8E9]'
-                }`}
-              >
-                Dán / Soạn văn bản
-              </button>
-              <button
-                type="button"
-                onClick={switchToCardsMode}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap tabular-nums ${
-                  editorMode === 'cards'
-                    ? 'bg-[#2E2721] text-[#FFD84D]'
-                    : 'text-[#B0A393] hover:text-[#FFF8E9]'
-                }`}
-              >
-                Sửa từng bài ({activeScripts.length})
-              </button>
+            <div className="flex flex-wrap items-center gap-2 self-start md:self-auto shrink-0">
+              {/* Quick Keyword Highlight Mode Switch */}
+              <div className="flex items-center gap-0.5 p-1 bg-[#12100E] rounded-lg border border-[#302922]">
+                {(
+                  [
+                    { id: 'auto', label: 'Tự tô vàng' },
+                    { id: 'lead', label: 'Cụm đầu' },
+                    { id: 'manual', label: 'Theo *...*' },
+                    { id: 'none', label: 'Tắt' },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() =>
+                      onUpdateLayout({ ...layout, keywordMode: opt.id })
+                    }
+                    className={`px-2.5 py-1.5 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                      layout.keywordMode === opt.id
+                        ? 'bg-[#2E2721] text-[#FFD24C]'
+                        : 'text-[#B0A393] hover:text-[#FFF8E9]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Mode Switch: Raw Bulk Text vs Per-Script Card Editor */}
+              <div className="flex items-center gap-1 p-1 bg-[#12100E] rounded-lg border border-[#302922]">
+                <button
+                  type="button"
+                  onClick={switchToRawMode}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                    editorMode === 'raw'
+                      ? 'bg-[#2E2721] text-[#FFD84D]'
+                      : 'text-[#B0A393] hover:text-[#FFF8E9]'
+                  }`}
+                >
+                  Dán / Soạn văn bản
+                </button>
+                <button
+                  type="button"
+                  onClick={switchToCardsMode}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap tabular-nums ${
+                    editorMode === 'cards'
+                      ? 'bg-[#2E2721] text-[#FFD84D]'
+                      : 'text-[#B0A393] hover:text-[#FFF8E9]'
+                  }`}
+                >
+                  Sửa từng bài ({activeScripts.length})
+                </button>
+              </div>
             </div>
           </div>
 

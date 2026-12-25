@@ -97,6 +97,7 @@ export const DEFAULT_LAYOUT_CONFIG: OverlayLayoutConfig = {
   bgBlurPx: 3,
   bgBrightnessPercent: 100,
   bgDimOpacity: 18,
+  keywordMode: 'auto',
 };
 
 export const REFERENCE_WIDTH = 1080;

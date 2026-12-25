@@ -321,7 +321,7 @@ export function renderReelFrame({
 
   if (cleanItems.length > 0) {
     for (const rawItem of cleanItems) {
-      const runs = parseKeywordRuns(rawItem);
+      const runs = parseKeywordRuns(rawItem, layout.keywordMode ?? 'auto');
       // Measure wrapping conservatively using bold keyword metrics
       ctx.font = `700 ${bodyFontSize}px "Plus Jakarta Sans", system-ui, sans-serif`;
       const wrapped = wrapStyledRuns(ctx, runs, listTextMaxWidth);

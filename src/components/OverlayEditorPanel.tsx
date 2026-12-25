@@ -312,14 +312,56 @@ export const OverlayEditorPanel: React.FC<OverlayEditorPanelProps> = ({
         </div>
 
         {/* List items with uniform 5-petal Hoa Mai icon */}
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-[#FFF9EF]">
-              Danh sách nội dung (Hoa mai đồng nhất)
-            </span>
-            <span className="font-mono text-[11px] text-[#FFD24C]">
-              {BICH_NGOC_COLORS.maiBlossom} · **từ khóa**
-            </span>
+        <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between text-xs gap-2">
+              <span className="font-medium text-[#FFF9EF]">
+                Danh sách nội dung (Hoa mai đồng nhất)
+              </span>
+              <span className="font-mono text-[11px] text-[#FFD24C]">
+                {BICH_NGOC_COLORS.maiBlossom}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] text-[#B0A393]">
+                Tô vàng từ khóa (#FFD24C):
+              </span>
+              <div className="flex items-center gap-0.5 p-0.5 bg-[#1A1714] rounded-md border border-[#302922]">
+                {(
+                  [
+                    { id: 'auto', label: 'Tự nhận diện' },
+                    { id: 'lead', label: 'Cụm đầu' },
+                    { id: 'manual', label: 'Theo *...*' },
+                    { id: 'none', label: 'Tắt' },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() =>
+                      onUpdateLayout({ ...layout, keywordMode: opt.id })
+                    }
+                    className={`px-2 py-1 text-[11px] font-medium rounded transition-colors whitespace-nowrap ${
+                      layout.keywordMode === opt.id
+                        ? 'bg-[#2E2721] text-[#FFD24C]'
+                        : 'text-[#B0A393] hover:text-[#FFF8E9]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <p className="text-[11px] text-[#B0A393]">
+              {layout.keywordMode === 'auto'
+                ? 'Dán văn bản thường là tự tô vàng số liệu, cụm sau dấu ":" hoặc cụm từ chính — không cần gõ dấu *.'
+                : layout.keywordMode === 'lead'
+                ? 'Tự tô vàng 2–3 chữ đầu mỗi dòng (hoặc phần trước dấu ":").'
+                : layout.keywordMode === 'manual'
+                ? 'Chỉ tô vàng phần bọc trong *...* hoặc **...** (dấu * tự ẩn trên video).'
+                : 'Hiển thị toàn bộ dòng nội dung màu trắng ngà #FFF9EF.'}
+            </p>
           </div>
 
           <div className="flex flex-col gap-2">

@@ -1,3 +1,5 @@
+export type KeywordHighlightMode = 'auto' | 'lead' | 'manual' | 'none';
+
 export interface OverlayLayoutConfig {
   /** Vertical alignment mode: 'center' mathematically centers the entire overlay block in the 9:16 frame */
   verticalAlign: 'center' | 'custom';
@@ -21,6 +23,8 @@ export interface OverlayLayoutConfig {
   bgBrightnessPercent: number;
   /** Subtle uniform dark veil over background media (0..55%) so text pops */
   bgDimOpacity: number;
+  /** Automatic or manual bright gold keyword highlighting mode for list items */
+  keywordMode: KeywordHighlightMode;
 }
 
 export interface ReelOverlayContent {
